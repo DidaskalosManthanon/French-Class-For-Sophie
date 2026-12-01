@@ -1,0 +1,1435 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Le français des films — Expressions du quotidien</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts : Playfair Display & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        display: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        cream: '#FAF8F5',
+                        ink: '#1E232A',
+                        cinemaBlue: {
+                            DEFAULT: '#1D4ED8',
+                            light: '#EFF6FF',
+                            dark: '#1E40AF',
+                            border: '#BFDBFE'
+                        },
+                        cinemaCoral: {
+                            DEFAULT: '#D9534F',
+                            light: '#FDF2F2',
+                            dark: '#B93834',
+                            border: '#F5C2C0'
+                        },
+                        cinemaGold: {
+                            DEFAULT: '#C8963E',
+                            light: '#FDF8EE',
+                            dark: '#9A6F24',
+                            border: '#EED9B0'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: #FAF8F5;
+            color: #1E232A;
+            background-image: radial-gradient(#E6E0D5 0.75px, transparent 0.75px);
+            background-size: 24px 24px;
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAF8F5;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #1D4ED8;
+        }
+        /* Surlignage des expressions dans le dialogue */
+        .expr-highlight {
+            background-color: #FDF8EE;
+            border-bottom: 2px solid #C8963E;
+            color: #1E232A;
+            padding: 0.05rem 0.35rem;
+            border-radius: 0.35rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .expr-highlight:hover {
+            background-color: #FDE68A;
+        }
+        .card-shadow {
+            box-shadow: 0 4px 16px -2px rgba(30, 35, 42, 0.06), 0 2px 6px -1px rgba(30, 35, 42, 0.04);
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.28s ease-out forwards;
+        }
+        /* Réplique active lors de la lecture vocale */
+        .speaking-active {
+            ring: 2px solid #1D4ED8;
+            box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.22);
+            transform: scale(1.01);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-cinemaBlue selection:text-white">
+
+    <!-- =========================================================
+         BARRE DE NAVIGATION SUPÉRIEURE
+         ========================================================= -->
+    <header class="sticky top-0 z-50 bg-cream/95 backdrop-blur-md border-b border-slate-200/90 shadow-xs">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20 gap-3">
+                <!-- Logo & Titre -->
+                <div class="flex items-center gap-3 min-w-0">
+                    <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-cinemaBlue text-white flex items-center justify-center shrink-0 shadow-sm">
+                        <i class="ph-fill ph-film-strip text-xl sm:text-2xl"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-2">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-cinemaBlue bg-cinemaBlue-light px-2 py-0.5 rounded-md">
+                                Studio Cinéma • A2–B1
+                            </span>
+                            <span class="text-xs text-slate-500 hidden sm:inline">French From Life</span>
+                        </div>
+                        <h1 class="font-display font-bold text-sm sm:text-lg text-ink truncate">
+                            Le français des films — Expressions du quotidien
+                        </h1>
+                    </div>
+                </div>
+
+                <!-- Liens d'ancrage (Desktop) -->
+                <nav class="hidden lg:flex items-center gap-1 bg-white border border-slate-200 p-1 rounded-2xl" aria-label="Navigation de la leçon">
+                    <a href="#section-video" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:bg-cinemaBlue-light hover:text-cinemaBlue transition-colors flex items-center gap-1.5">
+                        <i class="ph-fill ph-play-circle text-base text-cinemaBlue"></i>
+                        <span>Vidéo & Séquences</span>
+                    </a>
+                    <a href="#section-qcm" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:bg-cinemaBlue-light hover:text-cinemaBlue transition-colors flex items-center gap-1.5">
+                        <i class="ph-fill ph-check-square-offset text-base text-emerald-600"></i>
+                        <span>QCM (20)</span>
+                        <span id="nav-score-badge" class="px-1.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-bold text-[11px]">0/20</span>
+                    </a>
+                    <a href="#section-expressions" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:bg-cinemaBlue-light hover:text-cinemaBlue transition-colors flex items-center gap-1.5">
+                        <i class="ph-fill ph-cards text-base text-cinemaGold"></i>
+                        <span>12 Expressions</span>
+                    </a>
+                    <a href="#section-dialogue" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:bg-cinemaBlue-light hover:text-cinemaBlue transition-colors flex items-center gap-1.5">
+                        <i class="ph-fill ph-chats-circle text-base text-cinemaCoral"></i>
+                        <span>Dialogue</span>
+                    </a>
+                </nav>
+
+                <!-- Bouton Global Traductions Anglaises -->
+                <div class="shrink-0">
+                    <button onclick="toggleAllTranslationsGlobal()" id="btn-global-en" class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-ink hover:bg-cinemaBlue text-white text-xs sm:text-sm font-semibold shadow-sm transition-all cursor-pointer">
+                        <i class="ph-bold ph-translate text-base text-cinemaGold"></i>
+                        <span id="global-en-text" class="hidden sm:inline">Afficher les traductions en anglais</span>
+                        <span id="global-en-text-mob" class="sm:hidden">Traductions EN</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- =========================================================
+         CONTENU PRINCIPAL
+         ========================================================= -->
+    <main class="flex-grow max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-14">
+
+        <!-- =====================================================
+             1. EN-TÊTE & LECTEUR VIDÉO INTERACTIF
+             ===================================================== -->
+        <section id="section-video" class="scroll-mt-24 space-y-6">
+            <!-- Carte d'introduction -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/90 card-shadow relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-44 h-44 bg-cinemaGold-light/70 rounded-bl-full pointer-events-none"></div>
+                <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                    <div class="space-y-3 max-w-3xl">
+                        <div class="inline-flex flex-wrap items-center gap-2 px-3 py-1 rounded-full bg-cinemaBlue-light border border-cinemaBlue-border text-cinemaBlue text-xs font-bold">
+                            <i class="ph-fill ph-film-slate text-base"></i>
+                            <span>French From Life • Niveau A2–B1 • Le français des films</span>
+                        </div>
+                        <h2 class="font-display text-2xl sm:text-4xl font-bold text-ink leading-tight">
+                            Parler comme dans les films français
+                        </h2>
+                        <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+                            Oublie les phrases scolaires figées ! Découvre et maîtrise les tournures naturelles, expressives et spontanées entendues dans les dialogues de cinéma et les conversations réelles au quotidien.
+                        </p>
+                    </div>
+
+                    <div class="bg-cinemaGold-light border border-cinemaGold-border rounded-2xl p-4 sm:p-5 lg:max-w-xs shrink-0">
+                        <div class="flex items-center gap-2 text-cinemaGold-dark font-bold text-xs uppercase tracking-wider mb-1.5">
+                            <i class="ph-fill ph-sparkle text-base"></i>
+                            <span>Astuce de cinéma</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-ink leading-relaxed">
+                            À l'oral spontané, les francophones omettent presque toujours le <strong>« ne »</strong> de négation (<em>« C'est pas possible ! »</em>) et misent sur l'intonation.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lecteur Vidéo + Repères Temporels Cliquables -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <!-- Colonne Lecteur 16:9 -->
+                <div class="lg:col-span-7 space-y-4">
+                    <div class="relative w-full aspect-video rounded-3xl overflow-hidden bg-ink border border-slate-300 shadow-lg">
+                        <iframe
+                            id="yt-player"
+                            class="w-full h-full"
+                            src="https://www.youtube.com/embed/-lIG16gO7AE?enablejsapi=1&rel=0"
+                            title="Learn French with Movies | Stop Using Basic French! — French From Life"
+                            frameborder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <div class="flex flex-wrap items-center justify-between gap-2 px-2 text-xs text-slate-500">
+                        <span class="flex items-center gap-1.5">
+                            <i class="ph-fill ph-youtube-logo text-cinemaCoral text-base"></i>
+                            <span>Source : <strong>French From Life</strong> — <em>Learn French with Movies | Stop Using Basic French!</em></span>
+                        </span>
+                        <a href="https://youtu.be/-lIG16gO7AE" target="_blank" rel="noopener noreferrer" class="text-cinemaBlue hover:underline font-semibold flex items-center gap-1">
+                            <span>Ouvrir sur YouTube</span>
+                            <i class="ph-bold ph-arrow-up-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Colonne Repères Temporels Cliquables -->
+                <div class="lg:col-span-5 bg-white rounded-3xl p-5 sm:p-6 border border-slate-200/90 card-shadow space-y-4">
+                    <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+                        <h3 class="font-display font-bold text-lg sm:text-xl text-ink flex items-center gap-2">
+                            <i class="ph-fill ph-clock-clockwise text-cinemaGold text-2xl"></i>
+                            <span>Séquences de la vidéo</span>
+                        </h3>
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-cinemaGold-light text-cinemaGold-dark border border-cinemaGold-border">
+                            10 repères
+                        </span>
+                    </div>
+                    <p class="text-xs text-slate-500">
+                        Clique sur un repère temporel pour lancer la vidéo au moment exact de chaque expression :
+                    </p>
+                    <div id="timestamps-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2 max-h-[340px] overflow-y-auto pr-1">
+                        <!-- Injecté par JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             2. QCM INTERACTIF DE 20 QUESTIONS (ÉQUIRÉPARTITION)
+             ===================================================== -->
+        <section id="section-qcm" class="scroll-mt-24 space-y-6">
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/90 card-shadow space-y-6">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-cinemaCoral bg-cinemaCoral-light px-2.5 py-1 rounded-md border border-cinemaCoral-border">
+                            Entraînement interactif
+                        </span>
+                        <h2 class="font-display text-2xl sm:text-3xl font-bold text-ink mt-2">
+                            QCM Interactif — 20 Questions
+                        </h2>
+                        <p class="text-sm text-slate-600 mt-1">
+                            Teste ta compréhension, ton vocabulaire, ta grammaire et ta prononciation. Clique sur une réponse pour obtenir la correction immédiate.
+                        </p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-3 shrink-0">
+                        <div class="bg-cream border border-slate-200 rounded-2xl px-4 py-2.5 flex items-center gap-3">
+                            <div class="w-9 h-9 rounded-xl bg-cinemaBlue text-white flex items-center justify-center">
+                                <i class="ph-fill ph-trophy text-xl"></i>
+                            </div>
+                            <div>
+                                <span class="block text-[11px] font-semibold uppercase text-slate-500">Score en direct</span>
+                                <span id="qcm-score-display" class="font-bold text-lg text-ink">Score : 0 / 20</span>
+                            </div>
+                        </div>
+
+                        <button onclick="resetQcm()" class="inline-flex items-center gap-2 px-4 py-3 rounded-2xl bg-cinemaCoral-light hover:bg-cinemaCoral text-cinemaCoral hover:text-white border border-cinemaCoral-border text-xs sm:text-sm font-semibold transition-all cursor-pointer">
+                            <i class="ph-bold ph-arrow-counter-clockwise"></i>
+                            <span>Réinitialiser le QCM</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Barre de progression -->
+                <div class="space-y-1.5">
+                    <div class="flex justify-between text-xs font-medium text-slate-500">
+                        <span id="qcm-progress-text">0 question répondue sur 20</span>
+                        <span id="qcm-progress-percent">0 %</span>
+                    </div>
+                    <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+                        <div id="qcm-progress-fill" class="h-full bg-cinemaBlue rounded-full transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <!-- Filtres par catégorie -->
+                <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 pt-1">
+                    <button onclick="setFilter('all')" id="btn-filter-all" class="filter-tab px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border transition-all flex items-center justify-between cursor-pointer">
+                        <span>Toutes (20)</span>
+                        <span id="count-all" class="text-xs font-bold">0/20</span>
+                    </button>
+                    <button onclick="setFilter('comprehension')" id="btn-filter-comprehension" class="filter-tab px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border transition-all flex items-center justify-between cursor-pointer">
+                        <span>Compréhension (5)</span>
+                        <span id="count-comprehension" class="text-xs font-bold">0/5</span>
+                    </button>
+                    <button onclick="setFilter('vocabulaire')" id="btn-filter-vocabulaire" class="filter-tab px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border transition-all flex items-center justify-between cursor-pointer">
+                        <span>Vocabulaire (5)</span>
+                        <span id="count-vocabulaire" class="text-xs font-bold">0/5</span>
+                    </button>
+                    <button onclick="setFilter('grammaire')" id="btn-filter-grammaire" class="filter-tab px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border transition-all flex items-center justify-between cursor-pointer">
+                        <span>Grammaire (5)</span>
+                        <span id="count-grammaire" class="text-xs font-bold">0/5</span>
+                    </button>
+                    <button onclick="setFilter('prononciation')" id="btn-filter-prononciation" class="filter-tab col-span-2 sm:col-span-1 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border transition-all flex items-center justify-between cursor-pointer">
+                        <span>Prononciation (5)</span>
+                        <span id="count-prononciation" class="text-xs font-bold">0/5</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Liste des questions -->
+            <div id="qcm-questions-container" class="space-y-4">
+                <!-- Injecté par JS -->
+            </div>
+        </section>
+
+        <!-- =====================================================
+             3. SECTION DES 12 EXPRESSIONS COURANTES
+             ===================================================== -->
+        <section id="section-expressions" class="scroll-mt-24 space-y-6">
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/90 card-shadow flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-cinemaGold-dark bg-cinemaGold-light px-2.5 py-1 rounded-md border border-cinemaGold-border">
+                        Répertoire du quotidien
+                    </span>
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-ink mt-2">
+                        12 Expressions Courantes des Films Français
+                    </h2>
+                    <p class="text-sm text-slate-600 mt-1">
+                        Chaque expression est accompagnée d'une illustration visuelle, d'une explication claire en français et d'un exemple concret de la vie de tous les jours.
+                    </p>
+                </div>
+
+                <div class="shrink-0">
+                    <button onclick="toggleExpressionsEnglish()" id="btn-toggle-expr-en" class="inline-flex items-center gap-2 px-4 py-3 rounded-2xl bg-cinemaBlue hover:bg-cinemaBlue-dark text-white text-xs sm:text-sm font-semibold shadow-sm transition-all cursor-pointer">
+                        <i class="ph-bold ph-translate text-base"></i>
+                        <span id="toggle-expr-en-label">Afficher les traductions en anglais</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Grille 3 colonnes desktop / 2 tablette / 1 mobile -->
+            <div id="expressions-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Injecté par JS -->
+            </div>
+        </section>
+
+        <!-- =====================================================
+             4. SECTION DIALOGUE INSPIRÉ DE LA VIDÉO
+             ===================================================== -->
+        <section id="section-dialogue" class="scroll-mt-24 space-y-6">
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/90 card-shadow space-y-6">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-slate-200">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-cinemaCoral bg-cinemaCoral-light px-2.5 py-1 rounded-md border border-cinemaCoral-border">
+                            Mise en situation
+                        </span>
+                        <h2 class="font-display text-2xl sm:text-3xl font-bold text-ink mt-2">
+                            Dialogue : « Quiproquo avant le tournage »
+                        </h2>
+                        <p class="text-sm text-slate-600 mt-1">
+                            Léa et Thomas préparent un court-métrage et enchaînent les quiproquos en réutilisant naturellement les 12 expressions de la leçon.
+                        </p>
+                    </div>
+
+                    <!-- Boutons interactifs du dialogue -->
+                    <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+                        <button onclick="toggleDialogueEnglish()" id="btn-toggle-dialogue-en" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-cinemaBlue hover:bg-cinemaBlue-dark text-white text-xs sm:text-sm font-semibold shadow-sm transition-all cursor-pointer">
+                            <i class="ph-bold ph-translate text-base"></i>
+                            <span id="toggle-dialogue-en-label">Afficher la traduction anglaise</span>
+                        </button>
+
+                        <button onclick="speakDialogue()" id="btn-speak-dialogue" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-cinemaGold hover:bg-cinemaGold-dark text-white text-xs sm:text-sm font-semibold shadow-sm transition-all cursor-pointer">
+                            <i class="ph-fill ph-speaker-high text-base"></i>
+                            <span>Écouter le dialogue</span>
+                        </button>
+
+                        <button onclick="stopDialogueSpeech()" id="btn-stop-dialogue" class="hidden inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-cinemaCoral hover:bg-cinemaCoral-dark text-white text-xs sm:text-sm font-semibold shadow-sm transition-all cursor-pointer">
+                            <i class="ph-fill ph-stop-circle text-base"></i>
+                            <span>Arrêter</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Légende des personnages -->
+                <div class="flex flex-wrap items-center gap-3 text-xs sm:text-sm">
+                    <span class="font-semibold text-slate-500">Personnages :</span>
+                    <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cinemaBlue-light text-cinemaBlue font-semibold border border-cinemaBlue-border">
+                        <span class="w-2 h-2 rounded-full bg-cinemaBlue"></span> Léa (réalisatrice un peu stressée)
+                    </span>
+                    <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cinemaCoral-light text-cinemaCoral font-semibold border border-cinemaCoral-border">
+                        <span class="w-2 h-2 rounded-full bg-cinemaCoral"></span> Thomas (comédien tête en l'air)
+                    </span>
+                    <span class="text-xs text-slate-500 ml-auto hidden sm:inline">
+                        Clique sur une expression surlignée pour voir son exemple du quotidien.
+                    </span>
+                </div>
+
+                <!-- Répliques -->
+                <div id="dialogue-lines" class="space-y-4">
+                    <!-- Injecté par JS -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =========================================================
+         PIED DE PAGE SOBRE
+         ========================================================= -->
+    <footer class="border-t border-slate-200 bg-white/80 py-6 px-4 text-center text-xs sm:text-sm text-slate-500">
+        <p>
+            Leçon interactive de français inspirée de la vidéo <strong class="text-cinemaBlue">« Learn French with Movies | Stop Using Basic French! »</strong> de la chaîne <em>French From Life</em>.
+        </p>
+    </footer>
+
+    <!-- Info-bulle flottante lorsqu'on clique sur une expression dans le dialogue -->
+    <div id="expr-popup" class="fixed bottom-5 right-5 left-5 sm:left-auto sm:w-96 z-50 transform translate-y-24 opacity-0 pointer-events-none transition-all duration-300">
+        <div class="bg-ink text-white p-4 rounded-2xl shadow-xl border border-cinemaGold/60 flex items-start justify-between gap-3">
+            <div class="space-y-1">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-cinemaGold">Expression du film</span>
+                <h4 id="popup-fr" class="font-display font-bold text-base text-white"></h4>
+                <p id="popup-en" class="text-xs italic text-cinemaGold-light hidden"></p>
+                <p id="popup-desc" class="text-xs text-slate-300 leading-relaxed"></p>
+            </div>
+            <button onclick="hideExprPopup()" class="text-slate-400 hover:text-white p-1 cursor-pointer" aria-label="Fermer">
+                <i class="ph-bold ph-x"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         DONNÉES ET LOGIQUE JAVASCRIPT
+         ========================================================= -->
+    <script>
+        // ---------------------------------------------------------
+        // 1. REPÈRES TEMPORELS DE LA VIDÉO
+        // ---------------------------------------------------------
+        const videoTimestamps = [
+            { time: "00:00", seconds: 0, label: "Tu vas bien ? / Ça va ?" },
+            { time: "00:24", seconds: 24, label: "Qu'est-ce qui se passe ?" },
+            { time: "00:46", seconds: 46, label: "Qu'est-ce que tu veux ?" },
+            { time: "01:14", seconds: 74, label: "De quoi tu parles ?" },
+            { time: "01:44", seconds: 104, label: "C'est pas possible !" },
+            { time: "02:11", seconds: 131, label: "C'est pas compliqué !" },
+            { time: "02:31", seconds: 151, label: "Tu comprends pas ?" },
+            { time: "02:59", seconds: 179, label: "Qu'est-ce que tu racontes ?" },
+            { time: "03:32", seconds: 212, label: "Reviens tout de suite !" },
+            { time: "03:59", seconds: 239, label: "Qu'est-ce qui t'arrive ?" }
+        ];
+
+        // ---------------------------------------------------------
+        // 2. QCM DE 20 QUESTIONS (ÉQUIRÉPARTITION STRICTE : 5 A, 5 B, 5 C, 5 D)
+        // Indices : 0 = A, 1 = B, 2 = C, 3 = D
+        // Q1:C(2), Q2:A(0), Q3:D(3), Q4:B(1), Q5:C(2)
+        // Q6:B(1), Q7:D(3), Q8:A(0), Q9:C(2), Q10:B(1)
+        // Q11:D(3), Q12:A(0), Q13:C(2), Q14:B(1), Q15:D(3)
+        // Q16:A(0), Q17:C(2), Q18:D(3), Q19:B(1), Q20:A(0)
+        // ---------------------------------------------------------
+        const qcmQuestions = [
+            // --- COMPRÉHENSION (Q1–Q5) ---
+            {
+                id: 1,
+                category: "comprehension",
+                categoryLabel: "Compréhension",
+                question: "Quel est l'objectif principal de cette leçon proposée par French From Life ?",
+                options: [
+                    "Apprendre le vocabulaire technique du tournage de cinéma",
+                    "Mémoriser des poèmes classiques français du XIXe siècle",
+                    "Remplacer le français scolaire basique par des répliques naturelles utilisées dans les films et la vie courante",
+                    "Préparer un examen écrit de littérature universitaire"
+                ],
+                correctIndex: 2, // C
+                explanation: "La vidéo montre des extraits de films pour enseigner des phrases courtes, vivantes et authentiques employées au quotidien par les francophones."
+            },
+            {
+                id: 2,
+                category: "comprehension",
+                categoryLabel: "Compréhension",
+                question: "Dans quelle situation emploie-t-on spontanément « Qu'est-ce qui se passe ? » dans les extraits de la vidéo ?",
+                options: [
+                    "Lorsqu'on remarque un événement inhabituel, une tension ou une agitation soudaine autour de soi",
+                    "Pour demander poliment l'addition à un serveur au restaurant",
+                    "Pour indiquer l'heure exacte à un passant dans la rue",
+                    "Pour féliciter un ami qui vient de réussir son examen"
+                ],
+                correctIndex: 0, // A
+                explanation: "« Qu'est-ce qui se passe ? » exprime la surprise ou l'inquiétude face à une situation inattendue."
+            },
+            {
+                id: 3,
+                category: "comprehension",
+                categoryLabel: "Compréhension",
+                question: "Quelle nuance distingue « Qu'est-ce que tu racontes ? » de la simple question « Qu'est-ce que tu dis ? » ?",
+                options: [
+                    "C'est une formule soutenue réservée aux discours officiels",
+                    "Elle sert uniquement à demander le résumé d'un livre",
+                    "Elle signifie que l'on est entièrement d'accord avec son interlocuteur",
+                    "Elle exprime l'incrédulité, l'étonnement ou le rejet face à des propos jugés absurdes ou surprenants"
+                ],
+                correctIndex: 3, // D
+                explanation: "Dans les dialogues de films, « Qu'est-ce que tu racontes ? » marque souvent la stupéfaction ou le désaccord (« What are you talking about? / What nonsense is that? »)."
+            },
+            {
+                id: 4,
+                category: "comprehension",
+                categoryLabel: "Compréhension",
+                question: "Dans quel contexte utilise-t-on « C'est pas compliqué ! » dans la vidéo ?",
+                options: [
+                    "Pour avouer qu'un exercice de mathématiques est impossible à résoudre",
+                    "Pour rassurer quelqu'un ou montrer avec un peu d'impatience qu'une tâche est simple à faire",
+                    "Pour refuser catégoriquement une invitation à dîner",
+                    "Pour demander à quelqu'un de répéter son numéro de téléphone"
+                ],
+                correctIndex: 1, // B
+                explanation: "« C'est pas compliqué ! » souligne qu'une action ou une explication est facile à comprendre ou à exécuter."
+            },
+            {
+                id: 5,
+                category: "comprehension",
+                categoryLabel: "Compréhension",
+                question: "Que demande-t-on à un proche lorsqu'on lui dit « Qu'est-ce qui t'arrive ? » ?",
+                options: [
+                    "À quelle heure son train arrive en gare",
+                    "Quel cadeau il souhaite recevoir pour son anniversaire",
+                    "Ce qui lui est arrivé, pourquoi il semble bouleversé, blessé ou contrarié",
+                    "S'il a déjà réservé ses billets d'avion pour les vacances"
+                ],
+                correctIndex: 2, // C
+                explanation: "« Qu'est-ce qui t'arrive ? » s'intéresse à l'état physique ou émotionnel d'une personne qui paraît affectée par un problème."
+            },
+
+            // --- VOCABULAIRE (Q6–Q10) ---
+            {
+                id: 6,
+                category: "vocabulaire",
+                categoryLabel: "Vocabulaire",
+                question: "Quel est le synonyme le plus naturel de « Qu'est-ce qui se passe ? » dans un registre familier ?",
+                options: [
+                    "Comment t'appelles-tu ?",
+                    "Qu'est-ce qu'il y a ?",
+                    "Où habites-tu ?",
+                    "Quel temps fait-il ?"
+                ],
+                correctIndex: 1, // B
+                explanation: "« Qu'est-ce qu'il y a ? » (souvent prononcé « Qu'est-ce qu'y a ? ») est l'équivalent quotidien le plus courant de « Qu'est-ce qui se passe ? »."
+            },
+            {
+                id: 7,
+                category: "vocabulaire",
+                categoryLabel: "Vocabulaire",
+                question: "Que signifie l'exclamation « C'est pas possible ! » dans une conversation animée ?",
+                options: [
+                    "La porte du magasin est fermée à clé",
+                    "Le billet de train est déjà remboursé",
+                    "Je n'ai pas le temps de déjeuner aujourd'hui",
+                    "Je n'arrive pas à y croire, c'est incroyable ou exaspérant !"
+                ],
+                correctIndex: 3, // D
+                explanation: "« C'est pas possible ! » exprime la stupéfaction, l'incrédulité ou l'agacement face à une situation."
+            },
+            {
+                id: 8,
+                category: "vocabulaire",
+                categoryLabel: "Vocabulaire",
+                question: "Dans l'expression « Je reviens tout de suite », que signifie la locution adverbiale « tout de suite » ?",
+                options: [
+                    "Immédiatement, dans un instant très court",
+                    "L'année prochaine à la même époque",
+                    "Toujours dans le même ordre",
+                    "Sans jamais revenir en arrière"
+                ],
+                correctIndex: 0, // A
+                explanation: "« Tout de suite » indique un délai quasi immédiat (« right away / be right back »)."
+            },
+            {
+                id: 9,
+                category: "vocabulaire",
+                categoryLabel: "Vocabulaire",
+                question: "Quelle expression de la vidéo signifie « De quel sujet es-tu en train de parler ? » avec une nuance d'incompréhension ?",
+                options: [
+                    "Tu vas bien ?",
+                    "Reviens tout de suite !",
+                    "De quoi tu parles ?",
+                    "C'est pas compliqué !"
+                ],
+                correctIndex: 2, // C
+                explanation: "« De quoi tu parles ? » s'emploie quand on ne voit pas du tout à quoi l'interlocuteur fait allusion."
+            },
+            {
+                id: 10,
+                category: "vocabulaire",
+                categoryLabel: "Vocabulaire",
+                question: "Quel verbe remplace « dire » dans « Qu'est-ce que tu racontes ? » pour suggérer une histoire peu crédible ou exagérée ?",
+                options: [
+                    "Écouter",
+                    "Raconter",
+                    "Regarder",
+                    "Attendre"
+                ],
+                correctIndex: 1, // B
+                explanation: "Le verbe « raconter » signifie relater une histoire, mais dans « Qu'est-ce que tu racontes ? », il prend le sens familier de « dire des bêtises ou des choses invraisemblables »."
+            },
+
+            // --- GRAMMAIRE (Q11–Q15) ---
+            {
+                id: 11,
+                category: "grammaire",
+                categoryLabel: "Grammaire",
+                question: "Pourquoi entend-on « C'est pas possible » et « Tu comprends pas ? » sans le mot « ne » dans les films ?",
+                options: [
+                    "Parce que le mot « ne » n'existe plus dans l'alphabet français",
+                    "Parce que ces phrases sont à la forme affirmative",
+                    "Parce que le verbe est conjugué au futur simple",
+                    "Parce qu'à l'oral courant, l'adverbe de négation « ne » est très fréquemment omis devant le verbe"
+                ],
+                correctIndex: 3, // D
+                explanation: "À l'écrit standard on écrit « Ce n'est pas possible » et « Tu ne comprends pas ? », mais à l'oral spontané, l'omission du « ne » est quasi systématique."
+            },
+            {
+                id: 12,
+                category: "grammaire",
+                categoryLabel: "Grammaire",
+                question: "Quelle est la différence grammaticale entre « Qu'est-ce qui se passe ? » et « Qu'est-ce que tu veux ? » ?",
+                options: [
+                    "« Qu'est-ce qui » interroge sur le sujet de l'action, tandis que « Qu'est-ce que » interroge sur le complément d'objet direct (COD)",
+                    "« Qu'est-ce qui » s'utilise uniquement au pluriel et « Qu'est-ce que » au singulier",
+                    "« Qu'est-ce qui » est un verbe pronominal et « Qu'est-ce que » est un adjectif",
+                    "Il n'y a aucune différence : les deux formes sont toujours interchangeables"
+                ],
+                correctIndex: 0, // A
+                explanation: "« Qui » dans « qu'est-ce qui » représente le sujet (suivi directement d'un verbe : se passe, t'arrive), alors que « que » dans « qu'est-ce que » représente l'objet (suivi d'un sujet + verbe : tu veux, tu racontes)."
+            },
+            {
+                id: 13,
+                category: "grammaire",
+                categoryLabel: "Grammaire",
+                question: "Pourquoi emploie-t-on la préposition « de » dans « De quoi tu parles ? » ?",
+                options: [
+                    "Parce que le mot « quoi » exige toujours « de » devant lui",
+                    "Parce que la phrase est à la forme négative",
+                    "Parce que le verbe « parler » se construit avec la préposition « de » (parler de quelque chose)",
+                    "Parce qu'il s'agit d'un article partitif au féminin"
+                ],
+                correctIndex: 2, // C
+                explanation: "En français, la préposition de la question se place au tout début devant le pronom interrogatif « quoi » : parler de quoi → De quoi tu parles ?."
+            },
+            {
+                id: 14,
+                category: "grammaire",
+                categoryLabel: "Grammaire",
+                question: "À quel mode et à quel temps est conjugué le verbe dans l'ordre direct « Reviens tout de suite ! » ?",
+                options: [
+                    "Au subjonctif présent à la 1re personne du singulier",
+                    "À l'impératif présent à la 2e personne du singulier (tu)",
+                    "À l'imparfait de l'indicatif à la 3e personne du singulier",
+                    "Au conditionnel passé à la 2e personne du pluriel"
+                ],
+                correctIndex: 1, // B
+                explanation: "L'impératif présent de revenir à la 2e personne du singulier est « Reviens ! » (sans pronom sujet exprimé)."
+            },
+            {
+                id: 15,
+                category: "grammaire",
+                categoryLabel: "Grammaire",
+                question: "Dans « Qu'est-ce qui t'arrive ? », quelle est la fonction grammaticale du pronom « t' » (te) ?",
+                options: [
+                    "Sujet du verbe « arriver »",
+                    "Adjectif possessif devant un nom",
+                    "Article défini élidé",
+                    "Pronom personnel complément d'objet indirect (COI : arriver à toi)"
+                ],
+                correctIndex: 3, // D
+                explanation: "La construction est arriver quelque chose à quelqu'un : le pronom élidé « t' » remplace « à toi »."
+            },
+
+            // --- PRONONCIATION (Q16–Q20) ---
+            {
+                id: 16,
+                category: "prononciation",
+                categoryLabel: "Prononciation",
+                question: "Comment se prononce naturellement « Tu vas bien ? » dans une conversation rapide à l'oral ?",
+                options: [
+                    "Souvent contracté en « T'vas bien ? » avec un « u » très réduit ou élidé",
+                    "En détachant lentement chaque syllabe : « Tu / vas / bi-en »",
+                    "En prononçant le « s » final de « vas » comme un [z]",
+                    "En faisant entendre le « n » final de « bien » comme dans « bonne »"
+                ],
+                correctIndex: 0, // A
+                explanation: "Dans le français parlé rapide, le pronom « tu » devant une consonne perd souvent sa voyelle (« t'vas bien ? »), tandis que « bien » se prononce avec la voyelle nasale [bjɛ̃]."
+            },
+            {
+                id: 17,
+                category: "prononciation",
+                categoryLabel: "Prononciation",
+                question: "Comment prononce-t-on couramment la locution « tout de suite » à l'oral ?",
+                options: [
+                    "En prononçant distinctement le « t » final de « suite » et le « t » final de « tout »",
+                    "Comme « tou-dé-sui-té » en quatre syllabes accentuées",
+                    "En deux syllabes rapides « tout d'suite » [tut.sɥit] grâce à la chute du « e » muet de « de »",
+                    "En supprimant complètement le mot « suite »"
+                ],
+                correctIndex: 2, // C
+                explanation: "Le « e » instable (schwa) de « de » tombe naturellement entre deux consonnes, ce qui donne « tout d'suite » [tutsɥit]."
+            },
+            {
+                id: 18,
+                category: "prononciation",
+                categoryLabel: "Prononciation",
+                question: "Quelle est la prononciation naturelle du groupe « Qu'est-ce que » dans « Qu'est-ce que tu veux ? » ?",
+                options: [
+                    "[kɛ.sə.kə] en trois syllabes bien séparées",
+                    "[kɛst.sə.kə] en prononçant le « s » et le « t » de « est »",
+                    "[ki.ɛ.sə.kə] comme s'il y avait un « i »",
+                    "[kɛs.kə] en deux syllabes, voire [kɛsk] devant un pronom rapide"
+                ],
+                correctIndex: 3, // D
+                explanation: "« Qu'est-ce que » se réduit systématiquement à [kɛskə] à l'oral standard et familier."
+            },
+            {
+                id: 19,
+                category: "prononciation",
+                categoryLabel: "Prononciation",
+                question: "Dans la question « De quoi tu parles ? », quelles lettres finales sont muettes ?",
+                options: [
+                    "Le « d » de « de » et le « q » de « quoi »",
+                    "Le « e » et le « s » de « parles » (prononcé simplement [paʁl])",
+                    "Le « r » et le « l » de « parles »",
+                    "Le « t » et le « u » de « tu »"
+                ],
+                correctIndex: 1, // B
+                explanation: "Au présent de l'indicatif avec « tu », la terminaison « -es » des verbes en -er est totalement muette : « parles » se prononce [paʁl]."
+            },
+            {
+                id: 20,
+                category: "prononciation",
+                categoryLabel: "Prononciation",
+                question: "Quelle intonation caractérise les questions sans inversion comme « Tu vas bien ? » ou « Tu comprends pas ? » ?",
+                options: [
+                    "Une intonation nettement montante sur la dernière syllabe de la phrase",
+                    "Une intonation totalement plate et monocorde du début à la fin",
+                    "Une chute brusque de la voix dès le premier mot",
+                    "Une pause de trois secondes avant le dernier mot"
+                ],
+                correctIndex: 0, // A
+                explanation: "En français parlé, lorsque la phrase garde l'ordre sujet + verbe (sans « est-ce que » ni inversion), c'est l'intonation montante en fin de phrase qui indique qu'il s'agit d'une question."
+            }
+        ];
+
+        // ---------------------------------------------------------
+        // 3. LES 12 EXPRESSIONS COURANTES AVEC ILLUSTRATIONS SVG
+        // ---------------------------------------------------------
+        const expressionsList = [
+            {
+                id: 1,
+                fr: "Tu vas bien ? / Ça va ?",
+                en: "Are you doing okay? / How are you?",
+                desc: "Façon chaleureuse et naturelle de prendre des nouvelles de quelqu'un ou de vérifier que tout va bien.",
+                exampleFr: "Tu as l'air fatigué ce matin, tu vas bien ?",
+                exampleEn: "You look tired this morning, are you doing okay?",
+                svg: `<svg viewBox="0 0 140 84" class="w-full h-full" aria-hidden="true">
+                        <rect width="140" height="84" rx="12" fill="#EFF6FF"/>
+                        <rect x="24" y="18" width="54" height="32" rx="10" fill="#1D4ED8"/>
+                        <polygon points="34,50 44,50 32,59" fill="#1D4ED8"/>
+                        <path d="M40 34 Q51 43 62 34" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+                        <circle cx="44" cy="28" r="2" fill="#FFFFFF"/>
+                        <circle cx="58" cy="28" r="2" fill="#FFFFFF"/>
+                        <rect x="66" y="34" width="50" height="28" rx="9" fill="#FFFFFF" stroke="#C8963E" stroke-width="2"/>
+                        <path d="M91 44 C91 44 83 39 83 35 C83 33 85 31 87 31 C89 31 90 32 91 34 C92 32 93 31 95 31 C97 31 99 33 99 35 C99 39 91 44 91 44 Z" fill="#D9534F" transform="translate(0, 7)"/>
+                      </svg>`
+            },
+            {
+                id: 2,
+                fr: "Qu'est-ce qui se passe ?",
+                en: "What's going on? / What's happening?",
+                desc: "Réflexe immédiat lorsqu'on remarque de l'agitation, un bruit étrange ou une tension soudaine.",
+                exampleFr: "Tout le monde court vers la sortie, qu'est-ce qui se passe ?",
+                exampleEn: "Everyone is running toward the exit, what's going on?",
+                svg: `<svg viewBox="0 0 140 84" class="w-full h-full" aria-hidden="true">
+                        <rect width="140" height="84" rx="12" fill="#FDF2F2"/>
+                        <circle cx="70" cy="42" r="26" fill="none" stroke="#D9534F" stroke-width="2" stroke-dasharray="4 4"/>
+                        <circle cx="70" cy="42" r="18" fill="#D9534F"/>
+                        <rect x="67.5" y="30" width="5" height="14" rx="2.5" fill="#FFFFFF"/>
+                        <circle cx="70" cy="51" r="2.8" fill="#FFFFFF"/>
+                      </svg>`
+            },
+            {
+                id: 3,
+                fr: "Qu'est-ce que tu veux ?",
+                en: "What do you want?",
+                desc: "Question directe pour demander à quelqu'un son intention, son besoin ou ce qu'il cherche à obtenir.",
+                exampleFr: "Arrête de tourner autour du pot, dis-moi franchement ce que tu veux !",
+                exampleEn: "Stop beating around the bush, tell me frankly what you want!",
+                svg: `<svg viewBox="0 0 140 84" class="w-full h-full" aria-hidden="true">
+                        <rect width="140" height="84" rx="12" fill="#FDF8EE"/>
+                        <circle cx="54" cy="30" r="10" fill="#1E232A"/>
+                        <path d="M36 64 C36 50 72 50 72 64" fill="#1D4ED8"/>
+                        <circle cx="94" cy="34" r="16" fill="#FFFFFF" stroke="#C8963E" stroke-width="2.2"/>
+                        <text x="94" y="41" text-anchor="middle" font-size="20" font-weight="bold" fill="#C8963E">?</text>
+                      </svg>`
+            },
+            {
+                id: 4,
+                fr: "De quoi tu parles ?",
+                en: "What are you talking about?",
+                desc: "Exprime la perplexité quand l'interlocuteur évoque un sujet inconnu ou incompréhensible.",
+                exampleFr: "Une réunion annulée ? Mais de quoi tu parles, personne ne m'a prévenu !",
+                exampleEn: "A canceled meeting? What are you talking about, nobody told me!",
+                svg: `<svg viewBox="0 0 140 84" class="w-full h-full" aria-hidden="true">
+                        <rect width="140" height="84" rx="12" fill="#EFF6FF"/>
+                        <ellipse cx="70" cy="38" rx="34" ry="20" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2.2"/>
+                        <path d="M52 38 Q61 28 70 38 T88 38" fill="none" stroke="#D9534F" stroke-width="2.5" stroke-linecap="round"/>
+                        <circle cx="46" cy="62" r="4" fill="#1D4ED8"/>
+                        <circle cx="38" cy="69" r="2.5" fill="#1D4ED8"/>
+                      </svg>`
+            },
+            {
+                id: 5,
+                fr: "C'est pas possible !",
+                en: "No way! / I can't believe it!",
+                desc: "Exclamation très fréquente à l'oral pour marquer l'incrédulité, le choc ou l'exaspération.",
+                exampleFr: "Le train a encore quarante minutes de retard, c'est pas possible !",
+                exampleEn: "The train is delayed by another forty minutes, I can't believe it!",
+                svg: `<svg viewBox="0 0 140 84" class="w-full h-full" aria-hidden="true">
+                        <rect width="140" height="84" rx="12" fill="#FDF2F2"/>
+                        <polygon points="74,14 54,44 68,44 62,70 86,38 72,38" fill="#C8963E" stroke="#1E232A" stroke-width="1.6" stroke-linejoin="round"/>
+                        <circle cx="42" cy="28" r="3" fill="#D9534F"/>
+                        <circle cx="98" cy="54" r="3.5" fill="#1D4ED8"/>
+                      </svg>`
+            },
+            {
+                id: 6,
+                fr: "C'est pas compliqué !",
+                en: "It's not rocket science! / It's simple!",
+                desc: "Sert à montrer avec assurance (ou un brin d'impatience) qu'une démarche est facile.",
+                exampleFr: "Appuie juste sur le bouton vert pour démarrer la machine, c'est pas compliqué !",
+                exampleEn: "Just press the green button to start the machine, it's simple!",
+                svg: `<svg viewBox="0 0 140 84" class="w-full h-full" aria-hidden="true">
+                        <rect width="140" height="84" rx="12" fill="#FDF8EE"/>
+                        <rect x="38" y="26" width="28" height="32" rx="6" fill="#1D4ED8"/>
+                        <circle cx="66" cy="42" r="6" fill="#1D4ED8"/>
+                        <rect x="74" y="26" width="28" height="32" rx="6" fill="#C8963E"/>
+                        <circle cx="74" cy="42" r="6" fill="#FDF8EE"/>
+                      </svg>`
+            },
+            {
+                id: 7,
+                fr: "Tu comprends pas ?",
+                en: "Don't you understand?",
+                desc: "Question directe utilisée lorsqu'on s'étonne que l'autre personne n'ait pas saisi le message.",
+                exampleFr: "Je t'ai déjà expliqué trois fois le chemin, tu comprends pas ?",
+                exampleEn: "I already explained the way to you three times, don't you understand?",
+                svg: `<svg viewBox="0 0 140 84" class="w-full h-full" aria-hidden="true">
+                        <rect width="140" height="84" rx="12" fill="#EFF6FF"/>
+                        <path d="M56 46 C50 40 50 26 60 20 C66 16 74 16 80 20 C90 26 90 40 84 46 L80 54 H60 Z" fill="#FFFFFF" stroke="#1E232A" stroke-width="2"/>
+                        <rect x="62" y="56" width="16" height="6" rx="2" fill="#1D4ED8"/>
+                        <text x="70" y="41" text-anchor="middle" font-size="18" font-weight="bold" fill="#D9534F">?</text>
+                      </svg>`
+            },
+            {
+                id: 8,
+                fr: "Qu'est-ce que tu racontes ?",
+                en: "What nonsense are you saying? / What are you on about?",
+                desc: "Exprime un fort étonnement ou un désaccord face à des paroles jugées exagérées ou fausses.",
+                exampleFr: "Moi, avoir peur des araignées ? N'importe quoi, qu'est-ce que tu racontes !",
+                exampleEn: "Me, afraid of spiders? Nonsense, what are you talking about!",
+                svg: `<svg viewBox="0 0 140 84" class="w-full h-full" aria-hidden="true">
+                        <rect width="140" height="84" rx="12" fill="#FDF2F2"/>
+                        <path d="M40 56 L70 48 L100 56 V32 L70 24 L40 32 Z" fill="#FFFFFF" stroke="#1E232A" stroke-width="2" stroke-linejoin="round"/>
+                        <line x1="70" y1="24" x2="70" y2="48" stroke="#1E232A" stroke-width="1.8"/>
+                        <circle cx="56" cy="18" r="5" fill="#D9534F" opacity="0.75"/>
+                        <circle cx="84" cy="16" r="6" fill="#C8963E" opacity="0.85"/>
+                      </svg>`
+            },
+            {
+                id: 9,
+                fr: "Je reviens tout de suite.",
+                en: "I'll be right back.",
+                desc: "Formule indispensable pour prévenir que l'on s'absente seulement quelques secondes.",
+                exampleFr: "Garde-moi ma place au café, j'ai oublié mon portefeuille dans la voiture, je reviens tout de suite.",
+                exampleEn: "Save my seat at the café, I left my wallet in the car, I'll be right back.",
+                svg: `<svg viewBox="0 0 140 84" class="w-full h-full" aria-hidden="true">
+                        <rect width="140" height="84" rx="12" fill="#FDF8EE"/>
+                        <circle cx="70" cy="42" r="22" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2.5"/>
+                        <path d="M70 28 V42 L80 46" fill="none" stroke="#D9534F" stroke-width="2.5" stroke-linecap="round"/>
+                        <path d="M98 34 A28 28 0 0 1 92 58" fill="none" stroke="#C8963E" stroke-width="2.5" stroke-linecap="round"/>
+                        <polygon points="88,58 96,61 94,52" fill="#C8963E"/>
+                      </svg>`
+            },
+            {
+                id: 10,
+                fr: "Reviens tout de suite !",
+                en: "Come back right now!",
+                desc: "Ordre vif et immédiat pour rappeler quelqu'un qui vient de partir ou de s'éloigner.",
+                exampleFr: "Hé, tu as oublié ton parapluie sur la table, reviens tout de suite !",
+                exampleEn: "Hey, you left your umbrella on the table, come back right now!",
+                svg: `<svg viewBox="0 0 140 84" class="w-full h-full" aria-hidden="true">
+                        <rect width="140" height="84" rx="12" fill="#EFF6FF"/>
+                        <path d="M44 52 H84 A14 14 0 0 0 84 24 H56" fill="none" stroke="#D9534F" stroke-width="4" stroke-linecap="round"/>
+                        <polygon points="44,24 60,15 60,33" fill="#D9534F"/>
+                      </svg>`
+            },
+            {
+                id: 11,
+                fr: "Qu'est-ce qui t'arrive ?",
+                en: "What's wrong with you? / What happened to you?",
+                desc: "Marque la sollicitude envers une personne qui semble blessée, pâle, bouleversée ou contrariée.",
+                exampleFr: "Tu es tout pâle et tu trembles, qu'est-ce qui t'arrive ?",
+                exampleEn: "You're super pale and shaking, what happened to you?",
+                svg: `<svg viewBox="0 0 140 84" class="w-full h-full" aria-hidden="true">
+                        <rect width="140" height="84" rx="12" fill="#FDF2F2"/>
+                        <circle cx="70" cy="42" r="22" fill="#FFFFFF" stroke="#1E232A" stroke-width="2"/>
+                        <circle cx="63" cy="38" r="2.2" fill="#1E232A"/>
+                        <circle cx="77" cy="38" r="2.2" fill="#1E232A"/>
+                        <path d="M63 50 Q70 45 77 50" fill="none" stroke="#D9534F" stroke-width="2.2" stroke-linecap="round"/>
+                        <path d="M96 24 C96 24 101 31 101 34 A5 5 0 0 1 91 34 C91 31 96 24 96 24 Z" fill="#1D4ED8"/>
+                      </svg>`
+            },
+            {
+                id: 12,
+                fr: "Qu'est-ce qu'il y a ?",
+                en: "What's the matter? / What is it?",
+                desc: "Variante très courante de « Qu'est-ce qui se passe ? » pour demander ce qui ne va pas.",
+                exampleFr: "Tu frappes à ma porte à minuit, qu'est-ce qu'il y a ?",
+                exampleEn: "You're knocking on my door at midnight, what's the matter?",
+                svg: `<svg viewBox="0 0 140 84" class="w-full h-full" aria-hidden="true">
+                        <rect width="140" height="84" rx="12" fill="#FDF8EE"/>
+                        <rect x="52" y="16" width="36" height="52" rx="4" fill="#FFFFFF" stroke="#1E232A" stroke-width="2"/>
+                        <polygon points="52,16 74,22 74,62 52,68" fill="#1D4ED8"/>
+                        <circle cx="69" cy="42" r="2.5" fill="#C8963E"/>
+                      </svg>`
+            }
+        ];
+
+        // ---------------------------------------------------------
+        // 4. DIALOGUE INSPIRÉ DE LA VIDÉO ("Quiproquo avant le tournage")
+        // ---------------------------------------------------------
+        const dialogueScript = [
+            {
+                speaker: "Léa",
+                role: "lea",
+                fr: "Salut Thomas ! <span class='expr-highlight' data-expr='1'>Tu vas bien ?</span> On commence à tourner la première scène dans dix minutes !",
+                en: "Hi Thomas! Are you doing okay? We start shooting the first scene in ten minutes!",
+                plain: "Salut Thomas ! Tu vas bien ? On commence à tourner la première scène dans dix minutes !"
+            },
+            {
+                speaker: "Thomas",
+                role: "thomas",
+                fr: "Attends, <span class='expr-highlight' data-expr='4'>de quoi tu parles ?</span> Le tournage, c'était pas prévu demain matin à neuf heures ?",
+                en: "Wait, what are you talking about? Wasn't the shoot scheduled for tomorrow morning at nine?",
+                plain: "Attends, de quoi tu parles ? Le tournage, c'était pas prévu demain matin à neuf heures ?"
+            },
+            {
+                speaker: "Léa",
+                role: "lea",
+                fr: "<span class='expr-highlight' data-expr='5'>C'est pas possible !</span> Je t'ai envoyé trois messages hier soir pour te prévenir du changement d'horaire !",
+                en: "I can't believe it! I sent you three messages last night to let you know about the schedule change!",
+                plain: "C'est pas possible ! Je t'ai envoyé trois messages hier soir pour te prévenir du changement d'horaire !"
+            },
+            {
+                speaker: "Thomas",
+                role: "thomas",
+                fr: "Mais <span class='expr-highlight' data-expr='8'>qu'est-ce que tu racontes ?</span> Mon téléphone était allumé toute la soirée et je n'ai rien reçu !",
+                en: "What nonsense are you saying? My phone was on all evening and I didn't receive anything!",
+                plain: "Mais qu'est-ce que tu racontes ? Mon téléphone était allumé toute la soirée et je n'ai rien reçu !"
+            },
+            {
+                speaker: "Léa",
+                role: "lea",
+                fr: "Regarde l'écran de mon portable, <span class='expr-highlight' data-expr='6'>c'est pas compliqué !</span> Tu vois ? Tu as mis ton téléphone en mode avion sans t'en rendre compte !",
+                en: "Look at my phone screen, it's simple! See? You put your phone on airplane mode without realizing it!",
+                plain: "Regarde l'écran de mon portable, c'est pas compliqué ! Tu vois ? Tu as mis ton téléphone en mode avion sans t'en rendre compte !"
+            },
+            {
+                speaker: "Thomas",
+                role: "thomas",
+                fr: "Oh non, quelle catastrophe ! Attends, j'ai laissé mon costume dans ma voiture au parking, <span class='expr-highlight' data-expr='9'>je reviens tout de suite.</span>",
+                en: "Oh no, what a disaster! Wait, I left my costume in my car in the parking lot, I'll be right back.",
+                plain: "Oh non, quelle catastrophe ! Attends, j'ai laissé mon costume dans ma voiture au parking, je reviens tout de suite."
+            },
+            {
+                speaker: "Léa",
+                role: "lea",
+                fr: "Non, <span class='expr-highlight' data-expr='10'>reviens tout de suite !</span> Le parking est fermé pour travaux, et l'ingénieur du son nous fait déjà signe... Hé, <span class='expr-highlight' data-expr='2'>qu'est-ce qui se passe ?</span> Pourquoi tout le monde s'agite autour de la caméra ?",
+                en: "No, come back right now! The parking lot is closed for construction, and the sound engineer is already waving at us... Hey, what's going on? Why is everyone panicking around the camera?",
+                plain: "Non, reviens tout de suite ! Le parking est fermé pour travaux, et l'ingénieur du son nous fait déjà signe... Hé, qu'est-ce qui se passe ? Pourquoi tout le monde s'agite autour de la caméra ?"
+            },
+            {
+                speaker: "Thomas",
+                role: "thomas",
+                fr: "Regarde le caméraman, il est tout pâle ! Allons le voir : « Salut Marc, <span class='expr-highlight' data-expr='12'>qu'est-ce qu'il y a ?</span> <span class='expr-highlight' data-expr='11'>Qu'est-ce qui t'arrive ?</span> »",
+                en: "Look at the cameraman, he's super pale! Let's go see him: 'Hi Marc, what's the matter? What happened to you?'",
+                plain: "Regarde le caméraman, il est tout pâle ! Allons le voir : « Salut Marc, qu'est-ce qu'il y a ? Qu'est-ce qui t'arrive ? »"
+            },
+            {
+                speaker: "Léa",
+                role: "lea",
+                fr: "Il a oublié la carte mémoire au studio ! <span class='expr-highlight' data-expr='7'>Tu comprends pas ?</span> On n'a plus qu'à répéter nos dialogues au café d'en face en attendant. Allez viens, <span class='expr-highlight' data-expr='3'>qu'est-ce que tu veux</span> boire ?",
+                en: "He forgot the memory card at the studio! Don't you understand? All we can do is rehearse our lines at the café across the street while waiting. Come on, what do you want to drink?",
+                plain: "Il a oublié la carte mémoire au studio ! Tu comprends pas ? On n'a plus qu'à répéter nos dialogues au café d'en face en attendant. Allez viens, qu'est-ce que tu veux boire ?"
+            }
+        ];
+
+        // ---------------------------------------------------------
+        // ÉTAT GLOBAL
+        // ---------------------------------------------------------
+        let userAnswers = {};
+        let activeFilter = 'all';
+        let showExpressionsEn = false;
+        let showDialogueEn = false;
+        let isSpeaking = false;
+
+        // ---------------------------------------------------------
+        // INITIALISATION
+        // ---------------------------------------------------------
+        window.onload = function () {
+            renderTimestamps();
+            renderQcm();
+            renderExpressions();
+            renderDialogue();
+            bindDialogueHighlightClicks();
+        };
+
+        // ---------------------------------------------------------
+        // 1. RENDU DES REPÈRES TEMPORELS & CONTRÔLE VIDÉO
+        // ---------------------------------------------------------
+        function renderTimestamps() {
+            const container = document.getElementById('timestamps-list');
+            container.innerHTML = videoTimestamps.map(item => `
+                <button onclick="seekVideo(${item.seconds})" class="w-full flex items-center gap-3 p-2.5 rounded-2xl bg-cream hover:bg-cinemaBlue-light border border-slate-200/80 hover:border-cinemaBlue-border text-left transition-all group cursor-pointer">
+                    <span class="px-2.5 py-1 rounded-lg bg-cinemaGold text-white font-mono text-xs font-bold shrink-0 group-hover:bg-cinemaBlue transition-colors">
+                        ${item.time}
+                    </span>
+                    <span class="text-xs sm:text-sm font-semibold text-ink group-hover:text-cinemaBlue truncate">
+                        ${item.label}
+                    </span>
+                    <i class="ph-fill ph-play text-slate-400 group-hover:text-cinemaBlue ml-auto shrink-0"></i>
+                </button>
+            `).join('');
+        }
+
+        function seekVideo(seconds) {
+            const iframe = document.getElementById('yt-player');
+            iframe.src = `https://www.youtube.com/embed/-lIG16gO7AE?start=${seconds}&autoplay=1&enablejsapi=1&rel=0`;
+        }
+
+        // ---------------------------------------------------------
+        // 2. LOGIQUE DU QCM INTERACTIF
+        // ---------------------------------------------------------
+        function renderQcm() {
+            const container = document.getElementById('qcm-questions-container');
+            const filtered = activeFilter === 'all'
+                ? qcmQuestions
+                : qcmQuestions.filter(q => q.category === activeFilter);
+
+            const letters = ['A', 'B', 'C', 'D'];
+
+            container.innerHTML = filtered.map(q => {
+                const chosen = userAnswers[q.id];
+                const isAnswered = chosen !== undefined;
+                const isCorrect = chosen === q.correctIndex;
+
+                let cardBorder = 'border-slate-200/90';
+                if (isAnswered) {
+                    cardBorder = isCorrect ? 'border-emerald-500 ring-1 ring-emerald-500/30' : 'border-cinemaCoral ring-1 ring-cinemaCoral/30';
+                }
+
+                return `
+                    <article class="bg-white rounded-3xl p-5 sm:p-7 border ${cardBorder} card-shadow transition-all">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <div class="flex items-center gap-2">
+                                <span class="px-3 py-1 rounded-full text-xs font-bold bg-cream border border-slate-200 text-ink">
+                                    Question ${q.id} / 20
+                                </span>
+                                <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-cinemaBlue-light text-cinemaBlue">
+                                    ${q.categoryLabel}
+                                </span>
+                            </div>
+                            ${isAnswered ? `
+                                <span class="inline-flex items-center gap-1.5 text-xs font-bold ${isCorrect ? 'text-emerald-700' : 'text-cinemaCoral'}">
+                                    <i class="ph-fill ${isCorrect ? 'ph-check-circle' : 'ph-x-circle'} text-base"></i>
+                                    ${isCorrect ? 'Bonne réponse !' : 'Réponse incorrecte'}
+                                </span>
+                            ` : ''}
+                        </div>
+
+                        <h3 class="font-bold text-base sm:text-lg text-ink mb-4 leading-snug">
+                            ${q.question}
+                        </h3>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            ${q.options.map((opt, idx) => {
+                                let btnStyle = "bg-cream/80 hover:bg-cinemaBlue-light/70 border-slate-200 hover:border-cinemaBlue text-ink";
+                                let letterStyle = "bg-white border border-slate-300 text-ink";
+                                let iconHtml = "";
+
+                                if (isAnswered) {
+                                    if (idx === q.correctIndex) {
+                                        btnStyle = "bg-emerald-50 border-emerald-500 text-emerald-900 font-semibold";
+                                        letterStyle = "bg-emerald-600 text-white border-emerald-600";
+                                        iconHtml = `<i class="ph-bold ph-check text-emerald-600 text-lg ml-auto shrink-0"></i>`;
+                                    } else if (idx === chosen) {
+                                        btnStyle = "bg-cinemaCoral-light border-cinemaCoral text-cinemaCoral-dark";
+                                        letterStyle = "bg-cinemaCoral text-white border-cinemaCoral";
+                                        iconHtml = `<i class="ph-bold ph-x text-cinemaCoral text-lg ml-auto shrink-0"></i>`;
+                                    } else {
+                                        btnStyle = "bg-slate-100/70 border-slate-200/70 text-slate-400 opacity-75";
+                                        letterStyle = "bg-slate-200 text-slate-400 border-slate-200";
+                                    }
+                                }
+
+                                return `
+                                    <button onclick="selectOption(${q.id}, ${idx})" ${isAnswered ? 'disabled' : ''} class="w-full text-left p-3.5 rounded-2xl border transition-all flex items-center gap-3 ${btnStyle} ${!isAnswered ? 'cursor-pointer active:scale-[0.99]' : 'cursor-default'}">
+                                        <span class="w-8 h-8 rounded-xl flex items-center justify-center text-xs font-bold shrink-0 ${letterStyle}">
+                                            ${letters[idx]}
+                                        </span>
+                                        <span class="text-sm leading-snug">${opt}</span>
+                                        ${iconHtml}
+                                    </button>
+                                `;
+                            }).join('')}
+                        </div>
+
+                        ${isAnswered ? `
+                            <div class="mt-4 p-4 rounded-2xl bg-cinemaGold-light border border-cinemaGold-border flex items-start gap-3 animate-fade-in">
+                                <i class="ph-fill ph-lightbulb-filament text-xl text-cinemaGold-dark shrink-0 mt-0.5"></i>
+                                <div class="text-xs sm:text-sm text-ink leading-relaxed">
+                                    <strong class="text-cinemaBlue">Bonne réponse : ${letters[q.correctIndex]} —</strong> ${q.explanation}
+                                </div>
+                            </div>
+                        ` : ''}
+                    </article>
+                `;
+            }).join('');
+
+            updateScoreAndProgress();
+            updateFilterTabsUI();
+        }
+
+        function selectOption(questionId, optionIdx) {
+            if (userAnswers[questionId] !== undefined) return;
+            userAnswers[questionId] = optionIdx;
+            renderQcm();
+        }
+
+        function setFilter(category) {
+            activeFilter = category;
+            renderQcm();
+        }
+
+        function updateFilterTabsUI() {
+            const tabs = ['all', 'comprehension', 'vocabulaire', 'grammaire', 'prononciation'];
+            tabs.forEach(cat => {
+                const btn = document.getElementById(`btn-filter-${cat}`);
+                if (!btn) return;
+                if (cat === activeFilter) {
+                    btn.className = "filter-tab px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-cinemaBlue bg-cinemaBlue text-white shadow-xs transition-all flex items-center justify-between cursor-pointer";
+                } else {
+                    btn.className = "filter-tab px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-slate-200 bg-cream hover:border-cinemaBlue/50 text-slate-700 transition-all flex items-center justify-between cursor-pointer";
+                }
+            });
+        }
+
+        function updateScoreAndProgress() {
+            let correctTotal = 0;
+            const answeredTotal = Object.keys(userAnswers).length;
+            const catScores = { comprehension: 0, vocabulaire: 0, grammaire: 0, prononciation: 0 };
+
+            qcmQuestions.forEach(q => {
+                if (userAnswers[q.id] === q.correctIndex) {
+                    correctTotal++;
+                    catScores[q.category]++;
+                }
+            });
+
+            document.getElementById('qcm-score-display').textContent = `Score : ${correctTotal} / 20`;
+            document.getElementById('nav-score-badge').textContent = `${correctTotal}/20`;
+            document.getElementById('qcm-progress-text').textContent = `${answeredTotal} question${answeredTotal > 1 ? 's' : ''} répondue${answeredTotal > 1 ? 's' : ''} sur 20`;
+
+            const pct = Math.round((answeredTotal / 20) * 100);
+            document.getElementById('qcm-progress-percent').textContent = `${pct} %`;
+            document.getElementById('qcm-progress-fill').style.width = `${pct}%`;
+
+            document.getElementById('count-all').textContent = `${correctTotal}/20`;
+            document.getElementById('count-comprehension').textContent = `${catScores.comprehension}/5`;
+            document.getElementById('count-vocabulaire').textContent = `${catScores.vocabulaire}/5`;
+            document.getElementById('count-grammaire').textContent = `${catScores.grammaire}/5`;
+            document.getElementById('count-prononciation').textContent = `${catScores.prononciation}/5`;
+        }
+
+        function resetQcm() {
+            userAnswers = {};
+            renderQcm();
+        }
+
+        // ---------------------------------------------------------
+        // 3. RENDU DES 12 EXPRESSIONS & TRADUCTIONS EN
+        // ---------------------------------------------------------
+        function renderExpressions() {
+            const grid = document.getElementById('expressions-grid');
+            grid.innerHTML = expressionsList.map(exp => `
+                <article class="bg-white rounded-3xl overflow-hidden border border-slate-200/90 card-shadow flex flex-col justify-between transition-all hover:border-cinemaBlue/50">
+                    <div>
+                        <div class="h-32 w-full bg-cream border-b border-slate-200/70 p-3 flex items-center justify-center relative">
+                            <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-white border border-slate-200 text-slate-600">
+                                #${exp.id}
+                            </span>
+                            <div class="w-40 h-24">
+                                ${exp.svg}
+                            </div>
+                        </div>
+
+                        <div class="p-5 pb-3 space-y-2">
+                            <h3 class="font-display font-bold text-lg text-ink leading-snug">
+                                ${exp.fr}
+                            </h3>
+                            ${showExpressionsEn ? `
+                                <p class="text-xs font-semibold italic text-cinemaBlue bg-cinemaBlue-light px-2.5 py-1 rounded-lg inline-block animate-fade-in">
+                                    EN : ${exp.en}
+                                </p>
+                            ` : ''}
+                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                                ${exp.desc}
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="px-5 pb-5">
+                        <div class="p-3.5 rounded-2xl bg-cream border border-slate-200/80 space-y-1.5">
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-cinemaGold-dark flex items-center gap-1">
+                                <i class="ph-fill ph-chat-teardrop-text"></i> Exemple du quotidien
+                            </span>
+                            <p class="text-xs sm:text-sm text-ink font-medium leading-relaxed">
+                                « ${exp.exampleFr} »
+                            </p>
+                            ${showExpressionsEn ? `
+                                <p class="pt-1.5 border-t border-slate-200 text-xs italic text-slate-500 leading-relaxed animate-fade-in">
+                                    "${exp.exampleEn}"
+                                </p>
+                            ` : ''}
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function toggleExpressionsEnglish() {
+            showExpressionsEn = !showExpressionsEn;
+            document.getElementById('toggle-expr-en-label').textContent = showExpressionsEn
+                ? "Masquer les traductions en anglais"
+                : "Afficher les traductions en anglais";
+            syncGlobalEnglishButton();
+            renderExpressions();
+        }
+
+        // ---------------------------------------------------------
+        // 4. DIALOGUE & SYNTHÈSE VOCALE (WEB SPEECH API)
+        // ---------------------------------------------------------
+        function renderDialogue() {
+            const container = document.getElementById('dialogue-lines');
+            container.innerHTML = dialogueScript.map((line, idx) => {
+                const isLea = line.role === 'lea';
+                const cardClass = isLea
+                    ? 'bg-cinemaBlue-light/55 border-cinemaBlue-border mr-auto'
+                    : 'bg-cinemaCoral-light/55 border-cinemaCoral-border ml-auto';
+                const pillClass = isLea
+                    ? 'bg-cinemaBlue text-white'
+                    : 'bg-cinemaCoral text-white';
+
+                return `
+                    <div id="dialogue-line-${idx}" class="max-w-3xl ${cardClass} p-4 sm:p-5 rounded-3xl border transition-all duration-200">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="px-3 py-0.5 rounded-full text-xs font-bold ${pillClass}">
+                                ${line.speaker}
+                            </span>
+                        </div>
+                        <p class="text-sm sm:text-base text-ink leading-relaxed">
+                            ${line.fr}
+                        </p>
+                        ${showDialogueEn ? `
+                            <p class="mt-3 pt-2.5 border-t border-slate-300/60 text-xs sm:text-sm italic text-slate-600 leading-relaxed animate-fade-in">
+                                <span class="not-italic font-bold text-cinemaBlue mr-1">EN :</span> ${line.en}
+                            </p>
+                        ` : ''}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function toggleDialogueEnglish() {
+            showDialogueEn = !showDialogueEn;
+            document.getElementById('toggle-dialogue-en-label').textContent = showDialogueEn
+                ? "Masquer la traduction anglaise"
+                : "Afficher la traduction anglaise";
+            syncGlobalEnglishButton();
+            renderDialogue();
+        }
+
+        function toggleAllTranslationsGlobal() {
+            const targetState = !(showExpressionsEn && showDialogueEn);
+            showExpressionsEn = targetState;
+            showDialogueEn = targetState;
+
+            document.getElementById('toggle-expr-en-label').textContent = targetState
+                ? "Masquer les traductions en anglais"
+                : "Afficher les traductions en anglais";
+            document.getElementById('toggle-dialogue-en-label').textContent = targetState
+                ? "Masquer la traduction anglaise"
+                : "Afficher la traduction anglaise";
+
+            syncGlobalEnglishButton();
+            renderExpressions();
+            renderDialogue();
+        }
+
+        function syncGlobalEnglishButton() {
+            const bothOn = showExpressionsEn && showDialogueEn;
+            document.getElementById('global-en-text').textContent = bothOn
+                ? "Masquer les traductions en anglais"
+                : "Afficher les traductions en anglais";
+            document.getElementById('global-en-text-mob').textContent = bothOn
+                ? "Masquer EN"
+                : "Traductions EN";
+        }
+
+        // Synthèse vocale française ligne par ligne
+        function speakDialogue() {
+            if (!('speechSynthesis' in window)) {
+                return;
+            }
+            stopDialogueSpeech();
+            isSpeaking = true;
+            document.getElementById('btn-speak-dialogue').classList.add('hidden');
+            document.getElementById('btn-stop-dialogue').classList.remove('hidden');
+
+            let currentIdx = 0;
+
+            function speakNextLine() {
+                if (!isSpeaking || currentIdx >= dialogueScript.length) {
+                    stopDialogueSpeech();
+                    return;
+                }
+
+                // Retirer le surlignage précédent
+                document.querySelectorAll('[id^="dialogue-line-"]').forEach(el => {
+                    el.classList.remove('speaking-active');
+                });
+
+                const activeCard = document.getElementById(`dialogue-line-${currentIdx}`);
+                if (activeCard) {
+                    activeCard.classList.add('speaking-active');
+                    activeCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }
+
+                const utterance = new SpeechSynthesisUtterance(dialogueScript[currentIdx].plain);
+                utterance.lang = 'fr-FR';
+                utterance.rate = 0.98;
+                utterance.pitch = dialogueScript[currentIdx].role === 'lea' ? 1.12 : 0.92;
+
+                utterance.onend = function () {
+                    currentIdx++;
+                    speakNextLine();
+                };
+                utterance.onerror = function () {
+                    stopDialogueSpeech();
+                };
+
+                window.speechSynthesis.speak(utterance);
+            }
+
+            speakNextLine();
+        }
+
+        function stopDialogueSpeech() {
+            isSpeaking = false;
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+            }
+            document.querySelectorAll('[id^="dialogue-line-"]').forEach(el => {
+                el.classList.remove('speaking-active');
+            });
+            document.getElementById('btn-speak-dialogue').classList.remove('hidden');
+            document.getElementById('btn-stop-dialogue').classList.add('hidden');
+        }
+
+        // Info-bulle au clic sur une expression dans le dialogue
+        let popupTimeout = null;
+        function bindDialogueHighlightClicks() {
+            document.getElementById('dialogue-lines').addEventListener('click', function (e) {
+                const target = e.target.closest('.expr-highlight');
+                if (!target) return;
+
+                const id = parseInt(target.getAttribute('data-expr'), 10);
+                const expr = expressionsList.find(item => item.id === id);
+                if (!expr) return;
+
+                document.getElementById('popup-fr').textContent = expr.fr;
+                document.getElementById('popup-desc').textContent = `Exemple : « ${expr.exampleFr} »`;
+
+                const enEl = document.getElementById('popup-en');
+                if (showDialogueEn || showExpressionsEn) {
+                    enEl.textContent = `EN : ${expr.en}`;
+                    enEl.classList.remove('hidden');
+                } else {
+                    enEl.classList.add('hidden');
+                }
+
+                const popup = document.getElementById('expr-popup');
+                popup.classList.remove('translate-y-24', 'opacity-0', 'pointer-events-none');
+
+                clearTimeout(popupTimeout);
+                popupTimeout = setTimeout(hideExprPopup, 6000);
+            });
+        }
+
+        function hideExprPopup() {
+            const popup = document.getElementById('expr-popup');
+            popup.classList.add('translate-y-24', 'opacity-0', 'pointer-events-none');
+        }
+    </script>
+</body>
+</html>
